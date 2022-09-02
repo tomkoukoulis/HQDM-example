@@ -1,3 +1,5 @@
+package com.tomkoukoulis.hqdmexample;
+
 import uk.gov.gchq.hqdm.iri.HQDM;
 import uk.gov.gchq.hqdm.iri.IRI;
 import uk.gov.gchq.hqdm.model.*;

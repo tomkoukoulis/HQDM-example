@@ -1,5 +1,7 @@
+package com.tomkoukoulis.hdqmexample;
+
+import com.tomkoukoulis.hqdmexample.SignHqdmModelExample;
 import org.junit.Test;
-import uk.gov.gchq.hqdm.iri.IRI;
 import uk.gov.gchq.hqdm.model.Thing;
 import uk.gov.gchq.hqdm.model.impl.SignImpl;
 
