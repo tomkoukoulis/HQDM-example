@@ -1,5 +1,6 @@
 package com.tomkoukoulis.hdqmexample;
 
+import com.tomkoukoulis.hqdmexample.SignHqdmModel;
 import com.tomkoukoulis.hqdmexample.SignHqdmModelExample;
 import org.junit.Test;
 import uk.gov.gchq.hqdm.model.Thing;
@@ -13,9 +14,9 @@ public class SignHqdmModelExampleTest {
 
     @Test
     public void createEntities() {
-        List<Thing> entities = SignHqdmModelExample.createEntities("test data");
+        SignHqdmModel signHqdmModel = SignHqdmModelExample.createEntities("test data");
 
-        Thing sign = entities.get(8);
+        Thing sign = signHqdmModel.getEntities().get(8);
 
         assertEquals(SignImpl.class, sign.getClass());
         assertEquals(7, sign.getPredicates().size());
