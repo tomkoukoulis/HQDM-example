@@ -70,11 +70,22 @@ public class SignHqdmModelExample {
                 .addStringValue(HQDM.ENTITY_NAME, "SIGN_AND_RECOGNISING_LANGUAGE_COMMUNITY_KIND_OF_ASSOCIATION");
         entities.add(signAndRecognisingLanguageCommunityKindOfAssociation);
 
+        List<Thing> actualEntities = buildActualData(tableCellContent, possibleWorld, recognisingLanguageCommunityRole,
+                recognisingLanguageCommunity, kindOfSign, pattern, description, signAndRecognisingLanguageCommunityKindOfAssociation);
+
+        entities.addAll(actualEntities);
+        return entities;
+    }
+
+    private static List<Thing> buildActualData(String tableCellContent, PossibleWorld possibleWorld, Role recognisingLanguageCommunityRole,
+                                               RecognizingLanguageCommunity recognisingLanguageCommunity, KindOfSociallyConstructedObject kindOfSign,
+                                               Pattern pattern, Description description, KindOfAssociation signAndRecognisingLanguageCommunityKindOfAssociation) {
         // ACTUAL DATA
 
         // This is the part of the RecognisingLanguageCommunity that exists in time only related to the Sign. It could
         // be the same as the whole life RecognisingLanguageCommunity, but this is intended to represent only its temporal
         // existence.
+        List<Thing> entities = new ArrayList<>();
         RecognizingLanguageCommunity temporalPartOfRecognisingLanguageCommunity
                 = new RecognizingLanguageCommunityImpl.Builder(new IRI(USER_BASE, uid()))
                 .part_Of_Possible_World_M(possibleWorld)
@@ -111,7 +122,6 @@ public class SignHqdmModelExample {
 
         representationBySign.addValue(HQDM.CONSISTS_OF, sign.getIri());
         entities.add(representationBySign);
-
         return entities;
     }
 
@@ -121,7 +131,7 @@ public class SignHqdmModelExample {
 
         MagmaCoreJenaDatabase tdb = new MagmaCoreJenaDatabase("tdb");
         tdb.begin();
-        entities.forEach(entity -> tdb.create(entity));
+        entities.forEach(tdb::create);
         tdb.commit();
     }
 }
