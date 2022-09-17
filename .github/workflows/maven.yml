@@ -13,6 +13,7 @@ jobs:
   build:
 
     runs-on: ubuntu-latest
+
     steps:
     - uses: actions/checkout@v3
     - name: Set up JDK 17
@@ -28,19 +29,31 @@ jobs:
         key: ${{ runner.os }}-maven-${{ hashFiles('**/pom.xml') }}
         restore-keys: |
           ${{ runner.os }}-maven-
+    - name: Check file existence for hqdm
+      id: check_hqdm_exists
+      uses: andstor/file-existence-action@v1
+      with:
+        files: "/home/runner/.m2/repository/uk/gov/gchq/hqdm/hqdm/1.0/hqdm-1.0.jar"
     - name: Build hqdm
+      if: steps.check_hqdm_exists.outputs.files_exists == 'false'
       run: |
         git clone https://github.com/gchq/HQDM.git
         cd HQDM
         git fetch --tag 
         git checkout -b v1.0-branch tags/v1.0.0
         mvn install
+    - name: Check file existence for magma-core
+      id: check_magma_core_exists
+      uses: andstor/file-existence-action@v1
+      with:
+        files: "/home/runner/.m2/repository/uk/gov/gchq/magma-core/magma-core/1.0/magma-core-1.0.jar"
     - name: Build magma-core
+      if: steps.check_magma_core_exists.outputs.files_exists == 'false'
       run: |
         git clone https://github.com/gchq/MagmaCore.git
         cd MagmaCore
         git fetch --tag 
         git checkout -b v1.0-branch tags/v1.0.0
         mvn install
-    - name: Build with Maven
+    - name: Build example project
       run: mvn -B package --file pom.xml
