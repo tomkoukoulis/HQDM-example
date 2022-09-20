@@ -10,7 +10,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      IMAGE_NAME: hqdm_image
+      IMAGE_NAME: hqdm_example_image
     steps:
       - name: Create images directory
         run: mkdir -p /home/runner/images
@@ -26,7 +26,7 @@ jobs:
         id: check_docker_image_exists
         uses: andstor/file-existence-action@v1
         with:
-          files: "/home/runner/images/hqdm_image.tar"
+          files: "/home/runner/images/hqdm_example_image.tar"
       - name: Build the Docker image and save
         if: steps.check_docker_image_exists.outputs.files_exists == 'false'
         run: |

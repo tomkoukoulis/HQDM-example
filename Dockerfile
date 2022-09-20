@@ -1,4 +1,4 @@
-FROM hqdm_image:latest
+FROM hqdm_example_image:latest
 ARG EXECUTABLE_JAR=HQDM-example-*shaded.jar
 ARG ROOT_DIRECTORY=/home/hqdm/projects
 ARG RELEASE_DIRECTORY=/home/hqdm/release
