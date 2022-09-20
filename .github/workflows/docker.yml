@@ -1,0 +1,40 @@
+name: Docker Image CI
+
+on:
+  push:
+    branches: [ "main","containerize-#4" ]
+  pull_request:
+    branches: [ "main","containerize-#4" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE_NAME: hqdm_image
+    steps:
+      - name: Create images directory
+        run: mkdir -p /home/runner/images
+      - uses: actions/checkout@v3
+      - name: Cache Docker Image
+        uses: actions/cache@v2
+        with:
+          path: /home/runner/images
+          key: ${{ runner.os }}-images-${{ hashFiles('**/DockerfileImage') }}
+          restore-keys: |
+            ${{ runner.os }}-images-
+      - name: Check file existence for docker image
+        id: check_docker_image_exists
+        uses: andstor/file-existence-action@v1
+        with:
+          files: "/home/runner/images/hqdm_image.tar"
+      - name: Build the Docker image and save
+        if: steps.check_docker_image_exists.outputs.files_exists == 'false'
+        run: |
+          docker build -t ${IMAGE_NAME} --file DockerfileImage .
+          docker save ${IMAGE_NAME} -o /home/runner/images/${IMAGE_NAME}.tar
+      - name: Build Runnable Docker Image
+        run: |
+          docker load -i /home/runner/images/${IMAGE_NAME}.tar
+          docker build -t hqdm_image_runnable --file Dockerfile .
+      - name: Run Docker Image
+        run: docker run --user hqdm -d --rm --name hqdm_image_run hqdm_image_runnable

@@ -1,0 +1,43 @@
+FROM ubuntu:latest
+ARG EXECUTABLE_JAR=HQDM-example-*shaded.jar
+ARG ROOT_DIRECTORY=/home/hqdm/projects
+ARG RELEASE_DIRECTORY=/home/hqdm/release
+ARG DIRECTORY=$ROOT_DIRECTORY/hqdm-example
+ARG USER=hqdm
+
+RUN apt update -y &&  \
+    apt upgrade -y && \
+    apt-get install --no-install-recommends openjdk-17-jdk -y && \
+    apt-get install --no-install-recommends git -y && \
+    apt-get install --no-install-recommends maven -y && \
+    rm -rf /var/lib/apt/lists/*
+
+RUN adduser $USER
+USER $USER
+RUN mkdir -p $ROOT_DIRECTORY && \
+    mkdir -p $RELEASE_DIRECTORY
+
+RUN cd $ROOT_DIRECTORY && \
+    git clone https://github.com/gchq/HQDM.git && \
+    cd HQDM && \
+    git fetch --tag && \
+    git checkout -b v1.0-branch tags/v1.0.0 && \
+    mvn install
+
+RUN cd $ROOT_DIRECTORY &&  \
+    git clone https://github.com/gchq/MagmaCore.git && \
+    cd MagmaCore && \
+    git fetch --tag && \
+    git checkout -b v1.0-branch tags/v1.0.0 && \
+    mvn install
+
+RUN mkdir -p $DIRECTORY
+
+USER root
+COPY ./* $DIRECTORY/
+RUN chown -R $USER:$USER $DIRECTORY
+
+USER $USER
+RUN cd $DIRECTORY && \
+    mvn -B package --file pom.xml && \
+    rm -rf $ROOT_DIRECTORY
