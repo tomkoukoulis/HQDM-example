@@ -1,5 +1,5 @@
 
-# Github Actions
+# What is Github Actions and How it is used in the project
 
 
 
