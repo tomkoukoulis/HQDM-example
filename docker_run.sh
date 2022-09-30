@@ -2,7 +2,7 @@
 REFRESH_IMAGE=`echo $1 | tr '[:upper:]' '[:lower:]'`
 if [ "$(docker images -q hqdm_example_image:latest 2> /dev/null)" == "" ] ||  [ $REFRESH_IMAGE == "yes" ]  ||  [ $REFRESH_IMAGE == "y"  ]
 then
-   echo "hqdm_image:latest does not exists. Running create process";
+   echo "hqdm_image:latest does not exists or ask new one. Running create process";
    echo "Building Base Image from DockerfileImage"
    docker build -t hqdm_example_image --file DockerfileImage .
    echo "hqdm_image:latest creating process is finished.";

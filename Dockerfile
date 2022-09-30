@@ -1,23 +1,13 @@
-FROM hqdm_example_image:latest
-ARG EXECUTABLE_JAR=HQDM-example-*shaded.jar
-ARG ROOT_DIRECTORY=/home/hqdm/projects
-ARG RELEASE_DIRECTORY=/home/hqdm/release
-ARG DIRECTORY=$ROOT_DIRECTORY/hqdm-example
-ENV RELEASE_JAR "$RELEASE_DIRECTORY/$EXECUTABLE_JAR"
+FROM hqdm_example_image:latest as example_release
+COPY . /home/hqdm
+WORKDIR /home/hqdm
+RUN mvn -B package --file pom.xml
 
-RUN mkdir -p $DIRECTORY
-
-COPY . $DIRECTORY
-
-WORKDIR $DIRECTORY
-
-RUN mvn -B package --file pom.xml && \
-    mv target/$EXECUTABLE_JAR $RELEASE_DIRECTORY/ && \
-    rm -rf /home/hqdm/.m2 && \
-    rm -rf $ROOT_DIRECTORY
-
+FROM hqdm_example_image
+COPY --from=example_release /home/hqdm/target/HQDM-example-*shaded.jar /home/hqdm/
 RUN apt-get remove git -y
 
-WORKDIR $RELEASE_DIRECTORY
+WORKDIR /home/hqdm
+RUN rm -rf .m2 projects release
 USER hqdm
-CMD  java -jar $RELEASE_JAR
+CMD  java -jar /home/hqdm/HQDM-example-*shaded.jar
