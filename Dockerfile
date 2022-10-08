@@ -1,13 +1,11 @@
 FROM hqdm_example_image:latest as example_release
-COPY . /home/hqdm
-WORKDIR /home/hqdm
+COPY . /
 RUN mvn -B package --file pom.xml
 
-FROM hqdm_example_image
-COPY --from=example_release /home/hqdm/target/HQDM-example-*shaded.jar /home/hqdm/
-RUN apt-get remove git -y
+FROM openjdk:17.0.1-jdk-slim
+RUN adduser hqdm
+COPY --from=example_release /target/HQDM-example-*shaded.jar /home/hqdm/
 
 WORKDIR /home/hqdm
-RUN rm -rf .m2 projects release
 USER hqdm
 CMD  java -jar /home/hqdm/HQDM-example-*shaded.jar
