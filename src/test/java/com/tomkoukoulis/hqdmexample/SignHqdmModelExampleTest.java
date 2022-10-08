@@ -19,6 +19,8 @@ public class SignHqdmModelExampleTest {
         assertEquals(SignImpl.class, sign.getClass());
         assertEquals(7, sign.getPredicates().size());
 
+
+//        Ask Tom for the body of the assertHasPredicate method.
 //        Helper3.assertHasPredicate(
 //                "http://www.semanticweb.org/hqdm#part_of_possible_world",
 //                possibleWorld.getIri(), sign);
