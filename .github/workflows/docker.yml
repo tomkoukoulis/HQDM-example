@@ -36,5 +36,3 @@ jobs:
         run: |
           docker load -i /home/runner/images/${IMAGE_NAME}.tar
           docker build -t hqdm_image_runnable --file Dockerfile .
-      - name: Run Docker Image
-        run: docker run --user hqdm -d --rm --name hqdm_image_run hqdm_image_runnable
