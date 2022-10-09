@@ -1,6 +1,7 @@
 package com.tomkoukoulis.hqdmexample;
 
 import org.junit.Test;
+import uk.gov.gchq.hqdm.iri.IRI;
 import uk.gov.gchq.hqdm.model.Thing;
 import uk.gov.gchq.hqdm.model.impl.SignImpl;
 
@@ -40,5 +41,15 @@ public class SignHqdmModelExampleTest {
 //        Helper3.assertHasPredicate(
 //                "http://www.semanticweb.org/hqdm#class_name",
 //                "uk.gov.gchq.hqdm.model.impl.SignImpl", sign);
+    }
+
+    public static void assertHasPredicate(String predicate, String value, Thing thing) {
+        assertTrue(thing.hasThisStringValue(new IRI(predicate), value));
+    }
+
+    public static void assertHasPredicate(String predicate, IRI objectIri, Thing thing) {
+        IRI predicateIri = new IRI(predicate);
+        assertTrue(thing.hasValue(predicateIri));
+        assertTrue(thing.hasThisValue(predicateIri, objectIri));
     }
 }
