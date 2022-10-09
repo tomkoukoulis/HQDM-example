@@ -18,6 +18,7 @@ import static org.junit.Assert.assertTrue;
 
 public class SignHqdmModelExampleTest {
 
+    private static final String ENTITY_CLASS_NAME = "http://www.semanticweb.org/magma-core/ontologies/universe/class_name";
     private static Thing possibleWorld;
     private static Thing recognisingLanguageCommunityRole;
     private static Thing recognisingLanguageCommunity;
@@ -49,9 +50,9 @@ public class SignHqdmModelExampleTest {
     public void possibleWorld() {
         assertEquals(PossibleWorldImpl.class, possibleWorld.getClass());
         assertEquals(3, possibleWorld.getPredicates().size());
-        assertHasPredicate(HQDM.ENTITY_CLASS_NAME.getIri(), PossibleWorldImpl.class.getName(), possibleWorld);
+        assertHasPredicate(ENTITY_CLASS_NAME, PossibleWorldImpl.class.getName(), possibleWorld);
         assertHasPredicate(HQDM.ENTITY_NAME.getIri(), "POSSIBLE_WORLD", possibleWorld);
-        assertHasPredicate(RDFS.RDF_TYPE.getIri(), new IRI(HQDM.POSSIBLE_WORLD.getIri()), possibleWorld);
+        assertHasPredicate(RDFS.TYPE.getIri(), new IRI(HQDM.POSSIBLE_WORLD.getIri()), possibleWorld);
     }
 
     @Test
@@ -63,8 +64,8 @@ public class SignHqdmModelExampleTest {
         assertHasPredicate(HQDM.MEMBER_OF_.getIri(), pattern.getIri(), sign);
         assertHasPredicate(HQDM.PARTICIPANT_IN.getIri(), representationBySign.getIri(), sign);
         assertHasPredicate(HQDM.ENTITY_NAME.getIri(), "test data", sign);
-        assertHasPredicate(RDFS.RDF_TYPE.getIri(), new IRI(HQDM.SIGN.getIri()), sign);
-        assertHasPredicate(HQDM.ENTITY_CLASS_NAME.getIri(), SignImpl.class.getName(), sign);
+        assertHasPredicate(RDFS.TYPE.getIri(), new IRI(HQDM.SIGN.getIri()), sign);
+        assertHasPredicate(ENTITY_CLASS_NAME, SignImpl.class.getName(), sign);
     }
 
     private void assertHasPredicate(String predicate, String value, Thing thing) {
