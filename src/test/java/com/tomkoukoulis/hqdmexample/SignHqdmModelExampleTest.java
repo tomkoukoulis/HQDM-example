@@ -43,11 +43,11 @@ public class SignHqdmModelExampleTest {
 //                "uk.gov.gchq.hqdm.model.impl.SignImpl", sign);
     }
 
-    public static void assertHasPredicate(String predicate, String value, Thing thing) {
+    private void assertHasPredicate(String predicate, String value, Thing thing) {
         assertTrue(thing.hasThisStringValue(new IRI(predicate), value));
     }
 
-    public static void assertHasPredicate(String predicate, IRI objectIri, Thing thing) {
+    private void assertHasPredicate(String predicate, IRI objectIri, Thing thing) {
         IRI predicateIri = new IRI(predicate);
         assertTrue(thing.hasValue(predicateIri));
         assertTrue(thing.hasThisValue(predicateIri, objectIri));
