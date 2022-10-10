@@ -8,4 +8,4 @@ COPY --from=example_release /target/HQDM-example-*shaded.jar /home/hqdm/
 
 WORKDIR /home/hqdm
 USER hqdm
-CMD  java -jar /home/hqdm/HQDM-example-*shaded.jar
+ENTRYPOINY ["exec", "java", "-jar", "/home/hqdm/HQDM-example-*shaded.jar"]
