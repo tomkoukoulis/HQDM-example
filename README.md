@@ -8,3 +8,31 @@ entities in this example. For example we may need to add PointInTime (a date-tim
 But for now we will concentrate on this minimum mapping to keep things simple.
 
 [Documentation for Github Actions](GITHUB_ACTIONS.md)
+
+## Run Docker from CLI
+
+To run Docker from CLI, run the scripts in the bellow.
+Before run the script, you have to change working directory to root directory of the project. After then you run *the docker_run.sh*.
+
+```bash
+  cd $PROJECT_DIR
+  sh src/main/resources/docker_run.sh <yes|no>
+```
+
+By default hqdm_image image does not compile every time. If no parameters are given, it is first checked whether the image exists in docker. No compilation if present. If it is desired to be rebuild, *yes* should be given as a parameter. This image is base image to make the build faster. To build manualy, run the script in the bellow.
+
+```bash
+   docker build -t hqdm_image --file DockerfileImage .
+```
+
+Next step: run build runnable image
+
+```bash
+   docker build -t hqdm_image_runnable --file Dockerfile .
+```
+
+Next step: run image
+
+```bash
+    docker run --user hqdm --rm --name hqdm_image_run hqdm_image_runnable.
+```
